@@ -5,10 +5,16 @@ import (
 	"testing"
 )
 
+type Testing struct {
+	First  string
+	Second uint64
+}
+
 var variantFormatTests = []struct {
-	v interface{}
+	v any
 	s string
 }{
+	{[]Testing{{First: "testing", Second: 123}}, "@a(st) [(\"testing\", 123,)]"},
 	{int32(1), `1`},
 	{"foo", `"foo"`},
 	{ObjectPath("/org/foo"), `@o "/org/foo"`},
@@ -33,7 +39,7 @@ func TestFormatVariant(t *testing.T) {
 
 var variantParseTests = []struct {
 	s string
-	v interface{}
+	v any
 }{
 	{"1", int32(1)},
 	{"true", true},
